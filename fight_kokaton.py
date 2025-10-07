@@ -143,6 +143,9 @@ class Bomb:
 
 class Score:
     def __init__(self,score=0):
+        """
+        爆弾を処理した数を表すscore
+        """
         self.fonto=pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
         self.score=score
         self.img=self.fonto.render("スコア："+str(score), 0, (0,0,255))
