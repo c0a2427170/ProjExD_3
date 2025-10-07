@@ -172,6 +172,7 @@ def main():
                     #ビームと爆弾の衝突判定
                     beam = None
                     bomb = None
+                    bird.change_img(6, screen)  # こうかとんが喜ぶ
 
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
