@@ -141,12 +141,26 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 
+class Score:
+    def __init__(self,score=0):
+        self.fonto=pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
+        self.score=score
+        self.img=self.fonto.render("スコア："+str(score), 0, (0,0,255))
+        self.rect = self.img.get_rect()
+        self.rect.center = (100,HEIGHT-50)
+    
+    def update(self,screen):
+        self.img = self.fonto.render("スコア：" + str(self.score), True, (0, 0, 255))
+        screen.blit(self.img,self.rect)
+
+
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
     bg_img = pg.image.load("fig/pg_bg.jpg")
     bird = Bird((300, 200))
     bomb = Bomb((255, 0, 0), 10)
+    score = Score(0)  # scoreの初期化
     # bombs = list()  # 爆弾用の空のリスト
     # for _ in range(NUM_OF_BOMB):  # NUM_OF_BOMB個の爆弾追加
     #     bomb = Bomb((255, 0, 0), 10)
@@ -184,10 +198,12 @@ def main():
                     beam = None
                     bombs[b] = None
                     bird.change_img(6, screen)  # こうかとんが喜ぶ
+                    score.score+=1
         bombs = [bomb for bomb in bombs if bomb is not None]
 
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
+        score.update(screen)
         if beam is not None:
             beam.update(screen)  
         for bomb in bombs: 
